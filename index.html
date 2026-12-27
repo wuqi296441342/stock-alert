@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Alert · 本地库存补货预警与采购清单计算器</title>
+<style>
+body{max-width:780px;margin:48px auto;padding:0 24px;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f2328}
+h1{font-size:28px;margin-bottom:8px}
+h2{font-size:20px;margin-top:32px;border-bottom:1px solid #d0d7de;padding-bottom:6px}
+a{color:#0969da}
+code,pre{background:#f6f8fa;border-radius:4px}
+code{padding:2px 5px}
+pre{padding:12px 16px;overflow-x:auto;font-size:14px}
+li{margin:6px 0}
+.lead{color:#57606a;font-size:17px}
+.buy{display:inline-block;background:#0969da;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin:10px 0}
+.buy:hover{background:#0757ab}
+.note{background:#ddf4ff;border-left:4px solid #0969da;padding:10px 14px;margin:18px 0}
+.foot{color:#57606a;font-size:13px;margin-top:40px;border-top:1px solid #d0d7de;padding-top:14px}
+</style>
+</head>
+<body>
+<h1>Stock Alert · 本地库存补货预警</h1>
+<p class="lead">把库存 CSV 丢进本机，立刻算出哪些 SKU 断货、紧急、预警，补货点是多少、建议采购几件、预算多少钱，库存与销量不上传。</p>
+
+<div class="note">纯本地单文件 · 零依赖 · 零账号 · 不联网 · 不上传库存与销量</div>
+
+<ul>
+  <li>自动识别 <code>SKU / 品名 / 库存 / 日均销量 / 采购周期 / 安全库存 / 成本 / 仓库</code>（中英文列名都认）</li>
+  <li>补货点 = 日均销量 × 采购周期 + 安全库存；可售天数 = 库存 ÷ 日均销量</li>
+  <li>四级紧急度：<strong>断货 / 紧急 / 预警 / 正常</strong>，按紧急程度排序</li>
+  <li>导出补货清单 CSV（Excel 直开）+ Markdown 采购报告 + JSON 明细</li>
+  <li>免费版单次最多 100 个 SKU；<strong>¥29 买断</strong>解锁无限 SKU + 多仓库合并 + 自定义系数与包装倍数</li>
+</ul>
+
+<h2>快速试用</h2>
+<pre>python stock_alert.py init
+python stock_alert.py check --in stock.csv --out dist</pre>
+<p>输入示例：</p>
+<pre>SKU,品名,库存,日均销量,采购周期,安全库存,成本,仓库
+A-001,手机壳,0,10,14,20,8.5,深圳仓
+A-002,数据线,30,5,14,10,6,深圳仓</pre>
+<p>Pro 授权码解锁自定义系数与包装倍数：</p>
+<pre>python stock_alert.py check --in stock.csv --out dist --factor 1.8 --pack 10 --code 你的授权码
+set SA_CODE=你的授权码</pre>
+<p>付款后爱发电自动发送一码一单的 Pro 授权码，长期有效。</p>
+
+<p><a class="buy" href="https://afdian.com/a/local-ai-tools?plan_id=84f66d82019f11f29665525400c8052f">¥29 买断 · 微信 / 支付宝（爱发电自动发码）</a></p>
+
+<h2>适合谁</h2>
+<ul>
+  <li>电商 / 独立站卖家：每天看库存表，避免爆款断货和滞销压货</li>
+  <li>批发档口 / 小店老板：算清每个 SKU 的补货点和采购预算</li>
+  <li>多仓库经营者：Pro 版多文件合并，按仓库与 SKU 分开算</li>
+</ul>
+
+<h2>隐私</h2>
+<p>所有计算都在本机完成，不调用在线接口，不上传任何一行 SKU、进价与销量数据。</p>
+
+<p class="foot">Stock Alert · 本地工具系列 · 33/33 实测通过 · 购买支持：爱发电（微信 / 支付宝）</p>
+</body>
+</html>
